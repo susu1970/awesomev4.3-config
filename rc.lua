@@ -305,11 +305,15 @@ local function session_fix_chromium_preferences(command)
     if not home then
         return
     end
-
-    local profile_roots = {
-        home .. "/.config/google-chrome",
-        home .. "/.config/chromium",
-    }
+    local chrome_user_data_dir = os.getenv("CHROME_USER_DATA_DIR") or home .. "/.config/google-chrome"
+    local chromium_user_data_dir = os.getenv("CHROMIUM_USER_DATA_DIR") or home .. "/.config/chromium"
+    local profile_roots = {}
+    if chrome_user_data_dir then
+        table.insert(profile_roots, chrome_user_data_dir)
+    end
+    if chromium_user_data_dir then
+        table.insert(profile_roots, chromium_user_data_dir)
+    end
 
     for _, root in ipairs(profile_roots) do
         local handle = io.popen("find " .. root .. " -mindepth 2 -maxdepth 2 -name Preferences -type f 2>/dev/null")
