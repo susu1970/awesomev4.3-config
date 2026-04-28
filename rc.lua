@@ -144,7 +144,7 @@ menubar.utils.terminal = terminal -- Set the terminal for applications that requ
 -- }}}
 
 -- {{{ Session restore
-local session_file = gears.filesystem.get_cache_dir() .. "session.json"
+local session_file = gears.filesystem.get_cache_dir() .. (os.getenv("AWESOME_SESSION_FILE") or "session.json")
 
 -- Optional restart settings.  Commands from /proc/<pid>/cmdline are used by
 -- default; command overrides are only for apps that need a cleaner entrypoint.
